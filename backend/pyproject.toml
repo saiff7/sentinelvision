@@ -1,0 +1,55 @@
+[project]
+name = "sentinelvision"
+version = "0.1.0"
+description = "Local-first CCTV analytics that raises human-reviewable alerts for possible visible firearm-shaped objects."
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.0",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
+    "alembic==1.20.1",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "onnxruntime==1.32.0",
+    "cryptography==51.0.1",
+    "argon2-cffi==25.1.0",
+    "pyyaml==6.0.4",
+    "httpx==0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "onnx==1.23.2",
+]
+
+[project.scripts]
+sentinelvision = "sentinelvision.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sentinelvision"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "BLE"]
+"alembic/**" = ["E501"]

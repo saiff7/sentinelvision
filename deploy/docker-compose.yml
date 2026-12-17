@@ -1,0 +1,44 @@
+# CPU-only Docker deployment. CoreML / Apple Neural Engine are not used inside containers.
+# Start from the repository root:
+#   docker compose -f deploy/docker-compose.yml up -d --build
+# Then open http://127.0.0.1:8080
+name: sentinelvision
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    image: sentinelvision-backend:0.1.0
+    restart: unless-stopped
+    environment:
+      SV_DETECTOR: ${SV_DETECTOR:-onnx}         # onnx | mock (DEMO ONLY) | none
+      SV_COOKIE_SECURE: ${SV_COOKIE_SECURE:-false}  # set true when served over HTTPS
+      SV_LOG_LEVEL: ${SV_LOG_LEVEL:-INFO}
+    volumes:
+      - sv-data:/data                                 # database, evidence, encryption key
+      - ${SV_MODEL_DIR:-../model/weights}:/models:ro  # manifest.yaml + model.onnx
+      - ${SV_HOST_MEDIA_DIR:-../data/media}:/media:ro # local video files for file sources
+    expose:
+      - "8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    image: sentinelvision-frontend:0.1.0
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SV_HTTP_PORT:-8080}:8080"   # localhost only; put a TLS reverse proxy in front for LAN use
+
+volumes:
+  sv-data:

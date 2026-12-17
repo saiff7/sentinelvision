@@ -1,0 +1,32 @@
+# Dataset licence manifest. validate_dataset.py refuses datasets whose entries are incomplete.
+# Every field is required. Facts below were verified on 2026-12-13 at the URLs given.
+# Only use data you are authorized to use. Do not add camera footage you do not have rights to.
+datasets:
+  - name: openimages_v7_guns
+    source_url: https://storage.googleapis.com/openimages/web/factsfigures_v7.html
+    version: "Open Images V7 (boxes from v6 train / 2018_04 validation+test files)"
+    license: "Annotations CC-BY-4.0 (Google LLC); images listed as CC-BY-2.0 (per-image, see attribution.csv)"
+    attribution: >
+      Annotations by Google LLC (Open Images). Each image requires attribution to its author as listed in
+      datasets/raw/openimages_guns/attribution.csv (author, licence, original URL).
+    commercial_use: "allowed under CC BY (attribution required); Google makes no warranty on per-image licence status"
+    redistribution: "allowed with attribution; we do not redistribute images from this repository"
+    notes: >
+      Classes Handgun (/m/0gxl3) -> handgun; Rifle (/m/06c54) and Shotgun (/m/06nrc) -> long_gun.
+      Excluded: images with group-of or depiction boxes, and images requiring rotation.
+      Fetched with model/training/fetch_open_images.py (stored downscaled to 800 px).
+
+  - name: us_mock_attack_cctv
+    source_url: https://huggingface.co/datasets/jsalazar/US-Real-time-gun-detection-in-CCTV-An-open-problem-dataset
+    version: "revision 07ced721cd90973f66806c0b3ee01e80c439ba90, weapons_images_2fps.zip"
+    license: CC-BY-NC-4.0
+    attribution: >
+      Salazar Gonzalez J.L., Zaccaro C., Alvarez-Garcia J.A., Soria-Morillo L.M., Sancho Caparrini F.,
+      "Real-time gun detection in CCTV: An open problem", Neural Networks (2020), doi:10.1016/j.neunet.2020.09.013
+    commercial_use: "NOT allowed (non-commercial only); contact the authors (jaalvarez@us.es) for commercial use"
+    redistribution: "allowed for non-commercial purposes with attribution under CC BY-NC 4.0; not redistributed here"
+    notes: >
+      Real CCTV recorded during a mock attack with permission of the university and security staff (per the
+      authors). Cameras Cam1, Cam5, Cam7, 1920x1080, annotated at 2 fps, Pascal VOC. Fetched member-by-member
+      with model/training/fetch_mock_attack.py (stored at 1280 px width). Any model trained on it is
+      NON-COMMERCIAL.

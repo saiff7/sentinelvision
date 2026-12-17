@@ -1,0 +1,39 @@
+# Default runtime model manifest (SV_MODEL_MANIFEST). Schema: backend/src/sentinelvision/vision/manifest.py
+#
+# NO TRAINED FIREARM MODEL IS SHIPPED. Until weights/model.onnx exists, the application reports the
+# detector as UNAVAILABLE (it never fabricates detections). To install a model you trained:
+#   model/.venv-train/bin/python model/training/export_onnx.py --run <run> --out model/weights/<name> ...
+# and point SV_MODEL_MANIFEST at model/weights/<name>/manifest.yaml (export writes a complete manifest
+# with the real checksum), or copy model.onnx here and fill in weights.sha256.
+schema_version: 1
+name: sentinelvision-rtdetrv2-r18
+version: 0.0.0-untrained
+architecture: RT-DETRv2 r18vd (transformers.RTDetrV2ForObjectDetection), ONNX export
+license: UNVERIFIED - depends on base weights and training data; record before use
+weights:
+  path: weights/model.onnx
+  sha256: null
+label_map:
+  0: handgun
+  1: long_gun
+input:
+  name: images
+  height: 640
+  width: 640
+  layout: NCHW
+  dtype: float32
+  color_order: RGB
+  resize: stretch
+  scale: 0.00392156862745098
+  mean: [0.0, 0.0, 0.0]
+  std: [1.0, 1.0, 1.0]
+output:
+  format: detr_logits
+  names: [logits, pred_boxes]
+  score_activation: sigmoid
+  max_detections: 100
+default_score_threshold: 0.5
+validation_status: unvalidated
+provenance:
+  datasets: []
+  notes: No training data recorded. See datasets/manifests/licenses.yaml.

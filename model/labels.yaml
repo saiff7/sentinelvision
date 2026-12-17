@@ -1,0 +1,11 @@
+# Canonical detection categories. The runtime rejects model manifests that map to any other label.
+classes:
+  - name: handgun
+    index: 0
+    definition: A visible pistol or revolver (an object shaped like a handgun), including partially visible.
+  - name: long_gun
+    index: 1
+    definition: A visible rifle, shotgun or carbine (a long-barrelled gun-shaped object), including partially visible.
+notes: >
+  Detections describe object shapes in images only. They do not identify people, infer intent,
+  or establish that an object is a real or functional firearm. Every alert requires human review.

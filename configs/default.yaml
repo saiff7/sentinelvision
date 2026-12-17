@@ -1,0 +1,28 @@
+# SentinelVision defaults. Environment variables (SV_*) override the "server" section.
+# Runtime-editable sections (detection, privacy, alerts) seed the Settings page; values saved
+# in the UI are stored in the database and take precedence.
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  detector: onnx                 # onnx | mock (DEMO ONLY - simulated) | none
+  model_manifest: model/manifest.yaml
+  prefer_coreml: true            # native macOS only; ignored where CoreML is unavailable
+  frame_queue_size: 2            # per camera; oldest frame dropped when full
+  default_sample_fps: 2.0
+  reconnect_initial_s: 1.0
+  reconnect_max_s: 60.0
+  rtsp_transport: tcp
+  rtsp_open_timeout_ms: 10000
+  rtsp_read_timeout_ms: 10000
+  session_ttl_hours: 12
+  session_idle_minutes: 60
+  login_max_failures: 5
+  login_lockout_minutes: 15
+
+detection:
+  min_score: 0.5                 # observations below this model score are ignored
+  confirm_observations: 2        # frames needed within the window to open an incident
+  confirm_window_s: 5.0
+  high_score_single_frame: 0.85  # a single frame at/above this opens an incident for review
+  event_timeout_s: 15.0          # quiet period before the same camera/category can open a new incident

@@ -1,0 +1,18 @@
+# Notification defaults. External channels are DISABLED by default.
+# Secrets (SMTP password, webhook signing secret) are set in the Settings page only;
+# they are encrypted in the database and never stored in this file.
+in_app: true
+notify_on: [incident.created, incident.escalated]
+include_simulated: false   # do not send DEMO/simulated incidents to external channels
+email:
+  enabled: false
+  smtp_host: ""
+  smtp_port: 587
+  security: starttls       # starttls | ssl | none
+  username: ""
+  from_addr: ""
+  to_addrs: []
+webhook:
+  enabled: false
+  url: ""                  # requests are signed: X-SentinelVision-Signature: sha256=HMAC(secret, "<ts>.<body>")
+  timeout_s: 5

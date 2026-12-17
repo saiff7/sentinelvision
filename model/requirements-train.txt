@@ -1,0 +1,13 @@
+# Separate model-training environment (NOT the application environment).
+# Create with: scripts/setup_training_env.sh   (Python 3.12, uv)
+# Versions verified on macOS 15.7.3 / Apple M1 Max on 2026-12-13.
+torch==2.15.0
+transformers==5.27.1
+safetensors>=0.8.0
+onnx==1.23.2
+onnxruntime==1.32.0
+numpy==2.5.5
+pyyaml==6.0.4
+pillow>=11
+opencv-python-headless==5.1.0.95
+scipy==1.18.1  # required by transformers RTDetrHungarianMatcher (loss)

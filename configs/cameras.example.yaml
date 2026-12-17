@@ -1,0 +1,25 @@
+# Example camera import file:  sentinelvision import-cameras configs/cameras.yaml
+# Copy to configs/cameras.yaml (git-ignored). Never put real passwords in this file:
+# reference environment variables instead (username_env / password_env).
+# Only add cameras you are authorized to monitor.
+cameras:
+  - name: Synthetic fixture
+    source_type: file
+    uri: synthetic_fixture.mp4     # relative to the media directory (SV_MEDIA_DIR, default data/media)
+    sample_fps: 2
+    loop_file: true
+    enabled: true
+
+  - name: Front entrance
+    location: Building A
+    source_type: rtsp
+    uri: rtsp://192.0.2.10:554/stream1   # documentation address (RFC 5737); replace with your camera
+    username_env: SV_CAM_FRONT_USER
+    password_env: SV_CAM_FRONT_PASS
+    sample_fps: 2
+    enabled: false
+
+  - name: Desk USB camera
+    source_type: usb
+    uri: "0"                         # device index; macOS requires Camera permission for the process
+    enabled: false

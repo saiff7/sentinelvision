@@ -1,0 +1,5 @@
+# Evidence & privacy defaults (editable in Settings by an administrator).
+store_evidence: true                  # store one JPEG still per incident (no video clips)
+evidence_retention_days: 30           # evidence older than this is deleted; incident metadata is kept
+keep_reviewed_positive_evidence: true # VERIFIED / ESCALATED incidents keep their evidence
+snapshot_max_width: 1920

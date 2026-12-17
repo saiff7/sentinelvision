@@ -1,0 +1,9 @@
+# Map source annotation category names (e.g. from CVAT) to SentinelVision's canonical classes.
+# Map a category to null to drop it. Every source category must be listed.
+map:
+  handgun: handgun
+  pistol: handgun
+  revolver: handgun
+  rifle: long_gun
+  shotgun: long_gun
+  long_gun: long_gun

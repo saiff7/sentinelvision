@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-train/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Runtime data - databases, evidence, keys, footage. NEVER commit.
+data/
+*.db
+*.db-wal
+*.db-shm
+*.key
+.env
+configs/cameras.yaml
+
+# Models and datasets - large / licensed artifacts. NEVER commit.
+model/weights/*
+!model/weights/README.md
+model/runs/
+model/reports/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+datasets/raw/*
+datasets/annotations/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/annotations/.gitkeep
+!datasets/processed/.gitkeep
+
+# Video / images (camera footage must not be committed)
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Personal / local-only files (not part of the published project)
+docs/LINKEDIN_POST.md
+docs/VIDEO_SCRIPT.md
+.claude/
+*.tsbuildinfo
