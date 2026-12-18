@@ -19,6 +19,28 @@ output, not a probability that anyone is dangerous. SentinelVision does **not** 
 recognition, identity or demographic inference, person tracking, intent inference, action
 recognition, automatic accusations, or emergency-service dispatch.
 
+## Screenshots
+
+An incident raised by the trained model on a real CCTV camera it never saw during training. The box marks
+the detected handgun, and a person decides what happens next.
+
+![Incident detail: evidence snapshot with the detected handgun boxed, model score and review actions](docs/images/incident-detail.png)
+
+| Dashboard | Incident list |
+|---|---|
+| ![Dashboard with camera status, unreviewed incidents and model state](docs/images/dashboard.png) | ![Incident list with category, model score and review state](docs/images/incidents.png) |
+
+| Live camera monitor | System health |
+|---|---|
+| ![Live camera view with stream statistics](docs/images/camera-live.png) | ![System health: detector, scheduler, runtime and cameras](docs/images/system-health.png) |
+
+Close-up of two real detections (handgun and long gun) on the held-out camera:
+
+![Detection close-ups of a handgun and a long gun](docs/images/detection-examples.jpg)
+
+<sub>CCTV frames: US Mock Attack dataset (Salazar-González et al., 2020), CC BY-NC 4.0. A staged exercise,
+shown for non-commercial demonstration.</sub>
+
 ## What it does
 
 - Camera sources: local video files, RTSP/RTSPS (OpenCV + bundled FFmpeg), USB/built-in cameras.
